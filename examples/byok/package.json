@@ -1,0 +1,27 @@
+{
+  "name": "copilot-sdk-byok-providers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Typed BYOK provider configurations (OpenAI, Azure OpenAI, Anthropic, Ollama, Foundry Local, Microsoft Foundry with Entra bearer tokens, header-routed gateway) for the Microsoft Copilot SDK v2",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p .",
+    "demo:dist": "node dist/demo.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5"
+  },
+  "optionalDependencies": {
+    "@azure/identity": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "copilot-sdk-handbook-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local stdio, remote HTTP and agent-scoped MCP servers with the Microsoft Copilot SDK (Node.js)",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "stdio": "node dist/stdio-client.js",
+    "remote": "node dist/remote-http.js",
+    "agent": "node dist/agent-scoped-mcp.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "typescript": "^5.8.3"
+  }
+}

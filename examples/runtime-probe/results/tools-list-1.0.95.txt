@@ -1,0 +1,65 @@
+connect: {"ok":true,"protocolVersion":3,"version":"1.0.95","taskKinds":["agent","shell","client"]}
+status.get: {"version":"1.0.95","protocolVersion":3}
+auth.getStatus: {"isAuthenticated":false,"statusMessage":"Not authenticated"}
+
+# tools.list (model: gpt-5) — 15 tools
+┌─────────┬───────────────┬──────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ name          │ params                                                                               │ summary                                                                                      │
+├─────────┼───────────────┼──────────────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'bash'        │ 'command, description, shellId, mode, detach, initial_wait'                          │ 'Runs a Bash command.'                                                                       │
+│ 1       │ 'read_bash'   │ 'shellId, delay'                                                                     │ 'Reads output from a Bash command.'                                                          │
+│ 2       │ 'stop_bash'   │ 'shellId'                                                                            │ 'Stops a running Bash command by terminating its process tree.'                              │
+│ 3       │ 'list_bash'   │ ''                                                                                   │ 'Lists all active Bash sessions.'                                                            │
+│ 4       │ 'glob'        │ 'pattern, paths'                                                                     │ 'Find files quickly by glob pattern.'                                                        │
+│ 5       │ 'grep'        │ 'pattern, paths, output_mode, glob, type, -i, -A, -B, -C, -n, head_limit, multiline' │ 'Search file contents quickly and precisely with ripgrep.'                                   │
+│ 6       │ 'create'      │ 'path, file_text'                                                                    │ 'Tool for creating new files.'                                                               │
+│ 7       │ 'edit'        │ 'path, old_str, new_str'                                                             │ 'Tool for making string replacements in files.'                                              │
+│ 8       │ 'skill'       │ 'skill'                                                                              │ ''                                                                                           │
+│ 9       │ 'view'        │ 'path, view_range, forceReadLargeFiles'                                              │ 'View files, images, or directories.'                                                        │
+│ 10      │ 'web_fetch'   │ 'url, max_length, start_index, raw'                                                  │ 'Fetches a URL from the internet and returns the page as either markdown or raw HTML. Use t' │
+│ 11      │ 'task'        │ 'description, prompt, agent_type, name, model, reasoning_effort, context_tier, mode' │ 'Custom agent: Launch specialized agents in separate context windows for specific tasks.'    │
+│ 12      │ 'read_agent'  │ 'agent_id, wait, timeout, since_turn'                                                │ "Reads a background agent's status and results by agent_id."                                 │
+│ 13      │ 'list_agents' │ 'include_completed, scope'                                                           │ 'Lists visible background agents by status: running, idle, completed, failed, or cancelled.' │
+│ 14      │ 'write_agent' │ 'agent_id, agent_ids, scope, message'                                                │ 'Sends a message to one or more running or idle background agents, delivered as a new user ' │
+└─────────┴───────────────┴──────────────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+# tools.list (model: gpt-5-codex) — 14 tools
+┌─────────┬───────────────┬──────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ name          │ params                                                                               │ summary                                                                                      │
+├─────────┼───────────────┼──────────────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'bash'        │ 'command, description, shellId, mode, detach, initial_wait'                          │ 'Runs a Bash command.'                                                                       │
+│ 1       │ 'read_bash'   │ 'shellId, delay'                                                                     │ 'Reads output from a Bash command.'                                                          │
+│ 2       │ 'stop_bash'   │ 'shellId'                                                                            │ 'Stops a running Bash command by terminating its process tree.'                              │
+│ 3       │ 'list_bash'   │ ''                                                                                   │ 'Lists all active Bash sessions.'                                                            │
+│ 4       │ 'glob'        │ 'pattern, paths'                                                                     │ 'Find files quickly by glob pattern.'                                                        │
+│ 5       │ 'rg'          │ 'pattern, paths, output_mode, glob, type, -i, -A, -B, -C, -n, head_limit, multiline' │ 'Search file contents quickly and precisely with ripgrep.'                                   │
+│ 6       │ 'apply_patch' │ ''                                                                                   │ 'Use the `apply_patch` tool to edit files. This is a FREEFORM tool, so do not wrap the patc' │
+│ 7       │ 'skill'       │ 'skill'                                                                              │ ''                                                                                           │
+│ 8       │ 'view'        │ 'path, view_range, forceReadLargeFiles'                                              │ 'View files, images, or directories.'                                                        │
+│ 9       │ 'web_fetch'   │ 'url, max_length, start_index, raw'                                                  │ 'Fetches a URL from the internet and returns the page as either markdown or raw HTML. Use t' │
+│ 10      │ 'task'        │ 'description, prompt, agent_type, name, model, reasoning_effort, context_tier, mode' │ 'Custom agent: Launch specialized agents in separate context windows for specific tasks.'    │
+│ 11      │ 'read_agent'  │ 'agent_id, wait, timeout, since_turn'                                                │ "Reads a background agent's status and results by agent_id."                                 │
+│ 12      │ 'list_agents' │ 'include_completed, scope'                                                           │ 'Lists visible background agents by status: running, idle, completed, failed, or cancelled.' │
+│ 13      │ 'write_agent' │ 'agent_id, agent_ids, scope, message'                                                │ 'Sends a message to one or more running or idle background agents, delivered as a new user ' │
+└─────────┴───────────────┴──────────────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+# tools.list (model: claude-sonnet-4.5) — 15 tools
+┌─────────┬───────────────┬──────────────────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ name          │ params                                                                               │ summary                                                                                      │
+├─────────┼───────────────┼──────────────────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'bash'        │ 'command, description, shellId, mode, detach, initial_wait'                          │ 'Runs a Bash command.'                                                                       │
+│ 1       │ 'read_bash'   │ 'shellId, delay'                                                                     │ 'Reads output from a Bash command.'                                                          │
+│ 2       │ 'stop_bash'   │ 'shellId'                                                                            │ 'Stops a running Bash command by terminating its process tree.'                              │
+│ 3       │ 'list_bash'   │ ''                                                                                   │ 'Lists all active Bash sessions.'                                                            │
+│ 4       │ 'glob'        │ 'pattern, paths'                                                                     │ 'Find files quickly by glob pattern.'                                                        │
+│ 5       │ 'grep'        │ 'pattern, paths, output_mode, glob, type, -i, -A, -B, -C, -n, head_limit, multiline' │ 'Search file contents quickly and precisely with ripgrep.'                                   │
+│ 6       │ 'create'      │ 'path, file_text'                                                                    │ 'Tool for creating new files.'                                                               │
+│ 7       │ 'edit'        │ 'path, old_str, new_str'                                                             │ 'Tool for making string replacements in files.'                                              │
+│ 8       │ 'skill'       │ 'skill'                                                                              │ ''                                                                                           │
+│ 9       │ 'view'        │ 'path, view_range, forceReadLargeFiles'                                              │ 'View files, images, or directories.'                                                        │
+│ 10      │ 'web_fetch'   │ 'url, max_length, start_index, raw'                                                  │ 'Fetches a URL from the internet and returns the page as either markdown or raw HTML. Use t' │
+│ 11      │ 'task'        │ 'description, prompt, agent_type, name, model, reasoning_effort, context_tier, mode' │ 'Custom agent: Launch specialized agents in separate context windows for specific tasks.'    │
+│ 12      │ 'read_agent'  │ 'agent_id, wait, timeout, since_turn'                                                │ "Reads a background agent's status and results by agent_id."                                 │
+│ 13      │ 'list_agents' │ 'include_completed, scope'                                                           │ 'Lists visible background agents by status: running, idle, completed, failed, or cancelled.' │
+│ 14      │ 'write_agent' │ 'agent_id, agent_ids, scope, message'                                                │ 'Sends a message to one or more running or idle background agents, delivered as a new user ' │
+└─────────┴───────────────┴──────────────────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────────────┘

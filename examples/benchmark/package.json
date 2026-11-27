@@ -1,0 +1,26 @@
+{
+  "name": "copilot-sdk-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Concurrency benchmark for the Microsoft Copilot SDK v2 (Node.js): session create latency, time-to-first-delta, turn latency, errors and runtime RSS against an offline mock OpenAI-compatible provider",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "mock": "node src/mock-llm.mjs",
+    "bench": "tsx src/bench.ts",
+    "bench:tool": "tsx src/bench.ts --tool",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p .",
+    "bench:dist": "node dist/bench.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

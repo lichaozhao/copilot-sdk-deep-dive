@@ -1,0 +1,26 @@
+{
+  "name": "copilot-sdk-hello-world",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Microsoft Copilot SDK v2 (Node.js/TypeScript) hello world: default in-process runtime, logged-in user or BYOK",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "byok": "tsx src/byok.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p .",
+    "start:dist": "node dist/index.js",
+    "byok:dist": "node dist/byok.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

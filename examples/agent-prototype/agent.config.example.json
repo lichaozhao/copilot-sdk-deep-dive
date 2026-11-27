@@ -1,0 +1,96 @@
+{
+  "mode": "coding-agent",
+  "model": "auto",
+  "reasoningEffort": "medium",
+  "workingDirectory": ".",
+  "runtime": {
+    "connection": "default",
+    "logLevel": "warning"
+  },
+  "provider": {
+    "kind": "github",
+    "github": {
+      "useLoggedInUser": true
+    },
+    "byok": {
+      "name": "byok",
+      "type": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "BYOK_API_KEY",
+      "wireApi": "completions",
+      "models": ["gpt-4.1", "gpt-4.1-mini"],
+      "vision": true,
+      "contextWindowTokens": 128000
+    }
+  },
+  "tools": {
+    "excluded": []
+  },
+  "permissions": {
+    "autoApprove": {
+      "read": "inside-workspace",
+      "readOnlyShell": false,
+      "readOnlyMcp": true,
+      "customTools": ["calculator"],
+      "urlHosts": ["docs.github.com"]
+    },
+    "denyUrlPatterns": ["^https?://(?:[^/]*\\.)?example-malware\\.test/"],
+    "denyMcpPatterns": ["^github/(?:delete|merge)_"]
+  },
+  "hooks": {
+    "denyTools": [],
+    "protectedPaths": ["~/.ssh", "~/.aws", "~/.config/gh", "/etc"]
+  },
+  "http": {
+    "allowedHosts": ["api.github.com", "*.wikipedia.org", "httpbin.org", "registry.npmjs.org"],
+    "timeoutMs": 15000,
+    "maxBytes": 262144,
+    "maxRedirects": 3,
+    "allowPrivateNetwork": false
+  },
+  "search": {
+    "enabled": true,
+    "provider": "auto",
+    "maxResults": 5
+  },
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "allowedHosts": ["*"],
+    "allowPrivateNetwork": false,
+    "screenshotDir": ".agent/screenshots"
+  },
+  "mcp": {
+    "servers": {
+      "filesystem": {
+        "type": "local",
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+        "tools": ["*"],
+        "timeout": 30000,
+        "enabled": false
+      },
+      "github": {
+        "type": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": { "Authorization": "Bearer ${env:GITHUB_MCP_TOKEN}" },
+        "tools": ["*"],
+        "enabled": false
+      }
+    }
+  },
+  "logging": {
+    "dir": ".agent/logs",
+    "includeDeltas": false
+  },
+  "state": {
+    "file": ".agent/state.json"
+  },
+  "ui": {
+    "showReasoning": false,
+    "showShellOutput": false,
+    "color": "auto"
+  },
+  "turnTimeoutMs": 1800000,
+  "shutdownTimeoutMs": 10000
+}

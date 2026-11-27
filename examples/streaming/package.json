@@ -1,0 +1,30 @@
+{
+  "name": "copilot-sdk-streaming-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Microsoft Copilot SDK v2 (Node.js/TypeScript): streaming REPL with abort, AsyncIterable event adapter, JSONL event recorder and OpenTelemetry wiring",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "chat": "tsx src/stream-chat.ts",
+    "otel": "tsx src/otel.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p .",
+    "chat:dist": "node dist/stream-chat.js",
+    "otel:dist": "node dist/otel.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5",
+    "zod": "^4.0.0"
+  },
+  "optionalDependencies": {
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

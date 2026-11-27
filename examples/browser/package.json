@@ -1,0 +1,28 @@
+{
+  "name": "copilot-sdk-browser",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copilot SDK v2 browser automation: Playwright custom tools with per-session contexts, cloud browsers over CDP, Playwright MCP server, and a computer-use loop skeleton",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "setup:browsers": "playwright install chromium",
+    "start": "tsx src/run.ts",
+    "start:cloud": "tsx src/run.ts --cloud",
+    "start:mcp": "tsx src/run.ts --mcp",
+    "inspect:builtin": "tsx src/builtin-browser-use.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5",
+    "playwright": "^1.58.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "copilot-sdk-multimodal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copilot SDK v2 multimodal: image attachments, images as tool results, built-in image generation opt-in, and an external image API as a custom tool",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "image-input": "tsx src/image-input.ts",
+    "tool-result": "tsx src/image-tool-result.ts",
+    "external-image": "tsx src/external-image-gen.ts",
+    "builtin-image": "tsx src/builtin-image-gen.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}
