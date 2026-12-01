@@ -16,10 +16,12 @@
 ## 安装
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 在仓库根目录安装一次，所有示例共用
 ```
 
-会安装 `@microsoft/copilot-sdk@2.0.3-preview.5`，以及**一个**与本机匹配的平台包 `@microsoft/copilot-sdk-<platform>`（内含 runtime 1.0.116-5，约 200 MB）。不要使用 `--omit=optional`，也不要把别的平台上装好的 `node_modules` 直接拷过来。
+本仓库的所有示例共用根目录 `package.json` 中的**一份**依赖（npm workspaces），本目录的 `package.json` 只保留 `scripts`。注意：直接在本目录执行 `npm install` 不会安装这些共享依赖。会安装 `@microsoft/copilot-sdk@2.0.3-preview.5`，以及**一个**与本机匹配的平台包 `@microsoft/copilot-sdk-<platform>`（内含 runtime 1.0.116-5，约 215 MB；全部示例的依赖合计约 330 MB，只装一次）。不要使用 `--omit=optional`，也不要把别的平台上装好的 `node_modules` 直接拷过来。
+
+想把本目录拷出去作为独立工程时，补上依赖即可：`npm install --save-exact @microsoft/copilot-sdk@2.0.3-preview.5 && npm install -D typescript@^5.8.3 tsx@^4.19.0 @types/node@^22.0.0`。
 
 ## 运行：已登录用户（`src/index.ts`）
 
@@ -85,6 +87,6 @@ npm run byok -- "Say hello in five words."
 
 报错原文、原因与修复方法见手册 [02-getting-started.md §2.2.8](../../02-getting-started.md)。最常见的三个：
 
-1. `Could not resolve @microsoft/copilot-sdk-<platform>…` → 在目标平台重新 `npm install`。
+1. `Could not resolve @microsoft/copilot-sdk-<platform>…` → 在目标平台的仓库根目录重新 `npm install`。
 2. `This session is not signed in.` → 先登录或设置 `COPILOT_GITHUB_TOKEN`，或改用 `npm run byok`。
 3. `Timeout after …ms waiting for session.idle` → 增大 `TIMEOUT_MS`；确认已配置 `permissions.onRequest`（本例使用 `approveAll`，仅用于演示）。

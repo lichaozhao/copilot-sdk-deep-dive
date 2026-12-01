@@ -13,7 +13,7 @@
 ## 运行
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 npm run build
 npm run stdio                                   # 本地 stdio server
 REMOTE_MCP_URL=https://mcp.example.com/mcp npm run remote

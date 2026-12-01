@@ -12,7 +12,7 @@
 ## 运行
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 # 任选一个 provider（只需设置该 provider 用到的变量）
 export BYOK_PROVIDER=ollama OLLAMA_MODEL=llama3.1          # 本地 Ollama，无需 key
 npm run demo -- "Explain BYOK in one sentence"

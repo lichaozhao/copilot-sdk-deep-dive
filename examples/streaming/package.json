@@ -14,17 +14,5 @@
     "build": "tsc -p .",
     "chat:dist": "node dist/stream-chat.js",
     "otel:dist": "node dist/otel.js"
-  },
-  "dependencies": {
-    "@microsoft/copilot-sdk": "2.0.3-preview.5",
-    "zod": "^4.0.0"
-  },
-  "optionalDependencies": {
-    "@opentelemetry/api": "^1.9.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.8.3"
   }
 }

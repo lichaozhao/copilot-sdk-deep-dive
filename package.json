@@ -1,0 +1,31 @@
+{
+  "name": "copilot-sdk-deep-dive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared dependency set for every example under examples/: install once at the repository root",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "workspaces": [
+    "examples/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.3-preview.5",
+    "playwright": "^1.58.2",
+    "zod": "^4.4.3"
+  },
+  "optionalDependencies": {
+    "@azure/identity": "^4.0.0",
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3"
+  }
+}

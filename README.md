@@ -125,6 +125,17 @@
 
 所有 TypeScript 示例都使用 v2 API（`mode`、`runtime`、分组选项），**不使用任何不存在的 API**。
 
+**安装（一次即可）**：所有示例共用仓库根目录 [package.json](package.json) 中的**一份**依赖（npm workspaces：`examples/*`），各示例的 `package.json` 只保留 `scripts`。在仓库根目录执行：
+
+```bash
+npm install          # 全部示例的依赖装到根目录 node_modules（约 330 MB，其中平台 runtime 包约 215 MB）
+npm run typecheck    # 对所有示例执行 typecheck（streaming 目前有 2 处与 SDK 2.0.3-preview.5 类型不符的既有错误）
+npm test             # 运行带测试的示例（目前是 agent-prototype）
+npm run browsers     # 可选：下载 Playwright Chromium
+```
+
+之后进入任一示例目录照常使用 `npm start` / `npm run …` / `npx tsx …`。注意：在示例目录里单独执行 `npm install` 不会安装这些共享依赖；也不要使用 `--omit=optional`（会漏装平台 runtime 包）。
+
 | 目录 | 内容 | 相关章节 | 验证状态 |
 |---|---|---|---|
 | [examples/hello-world](examples/hello-world/) | 最小示例 + BYOK 变体 | 02 | 类型检查通过（bundler 与 NodeNext 两种配置） |
@@ -224,6 +235,8 @@ copilot-sdk-deep-dive/
 ├── 01-architecture.md … 18-open-questions.md
 ├── appendix-rpc-methods.md        ← 附录 A
 ├── appendix-session-events.md     ← 附录 B
+├── package.json                   ← 所有示例共用的一份依赖（npm workspaces）
+├── package-lock.json
 └── examples/
     ├── hello-world/   offline-mock-llm/   streaming/   custom-tools/   mcp/
     ├── web-search/    browser/            multimodal/  byok/           benchmark/

@@ -38,7 +38,7 @@
 ## 安装
 
 ```bash
-npm install                 # 会拉取对应平台的 @microsoft/copilot-sdk-<platform>（内含 copilot-runtime，>150 MB）
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可；含对应平台的 @microsoft/copilot-sdk-<platform>（内含 copilot-runtime，>150 MB）
 npm run browsers            # 可选：npx playwright install chromium
 cp .env.example .env        # 按需填写
 cp agent.config.example.json agent.config.json
@@ -84,7 +84,7 @@ Azure 用 `type: "azure"` + `azureApiVersion`；Ollama 用 `http://localhost:114
 
 ```bash
 # 终端 1
-cd ../offline-mock-llm && npm install && npm run mock
+cd ../offline-mock-llm && npm run mock
 # 终端 2
 BYOK_BASE_URL=http://127.0.0.1:18080/v1 BYOK_MODEL=mock-model BYOK_API_KEY=dummy npm start -- --byok --new
 you › hello              # mock 回复 "pong"

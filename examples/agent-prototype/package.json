@@ -13,17 +13,5 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test test/logic.test.ts",
     "browsers": "playwright install chromium"
-  },
-  "dependencies": {
-    "@microsoft/copilot-sdk": "2.0.3-preview.5",
-    "zod": "^4.4.3"
-  },
-  "optionalDependencies": {
-    "playwright": "^1.58.0"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.8.3"
   }
 }

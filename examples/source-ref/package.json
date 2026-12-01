@@ -1,0 +1,10 @@
+{
+  "name": "copilot-sdk-source-ref",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSON-RPC tap and model request logger snippets (chapter 17); uses the shared root dependencies",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

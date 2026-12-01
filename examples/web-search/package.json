@@ -11,14 +11,5 @@
     "start": "tsx src/run.ts",
     "start:mcp": "tsx src/run.ts --mcp",
     "typecheck": "tsc --noEmit -p ."
-  },
-  "dependencies": {
-    "@microsoft/copilot-sdk": "2.0.3-preview.5",
-    "zod": "^4.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.8.3"
   }
 }

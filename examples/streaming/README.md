@@ -16,7 +16,7 @@
 ## 运行
 
 ```bash
-npm install            # @opentelemetry/api 是 optionalDependencies，可不安装
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖；@opentelemetry/api 在其中是 optionalDependencies，缺失也能运行
 npm run chat           # 交互式 REPL（默认进程内 runtime；需要已登录的 GitHub Copilot 身份）
 npm run chat -- --resume-last          # 恢复最近一次会话
 npm run chat -- --resume <sessionId>   # 恢复指定会话

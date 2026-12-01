@@ -22,7 +22,7 @@ Companion code for `09-multimodal.md`. Four runnable scripts, one per layer:
 ## Run
 
 ```bash
-npm install
+(cd ../.. && npm install)                 # shared deps for all examples live in the repo-root package.json; install once
 npm run image-input                       # generates out/sample-chart.png and sends it as file + blob
 npm run image-input -- ./photo.jpg
 DECLARE_VISION=1 npm run tool-result      # DECLARE_VISION adds inference.capabilities.supports.vision (BYOK)

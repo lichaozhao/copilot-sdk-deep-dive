@@ -553,7 +553,8 @@ export const pool = new RuntimePool([
 ### 运行
 
 ```bash
-cd examples/benchmark && npm install
+npm install                # 在仓库根目录执行一次，所有示例共用一份依赖
+cd examples/benchmark
 npm run bench -- --sessions 32 --concurrency 8 --turns 3 --json --out c8.json
 npm run bench -- --sessions 32 --concurrency 16 --turns 3 --json --out c16.json
 npm run bench -- --transport inprocess --sessions 32 --concurrency 16

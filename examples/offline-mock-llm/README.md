@@ -22,12 +22,12 @@
 |---|---|
 | `src/mock-llm.ts` | mock 服务（改编自本研究探针使用的 `mockllm.mjs`）：SSE 流式与非流式两种 Chat Completions 响应、`stream_options.include_usage` 用量块、脚本化工具调用；可选 `MOCK_LOG_DIR` 把请求体落盘（包含 runtime 发出的完整 system prompt） |
 | `src/run.ts` | v2 客户端：`mode: "coding-agent"`、`RuntimeConnection.forDefault({ baseDirectory })`、`github.useLoggedInUser: false`、BYOK provider 指向 mock、注册 `add` 工具、包装 `approveAll` 记录权限请求、`events.onEvent` 记录事件并按回合打印 |
-| `package.json` / `tsconfig.json` | ESM + NodeNext；锁定 `@microsoft/copilot-sdk@2.0.3-preview.5` |
+| `package.json` / `tsconfig.json` | ESM + NodeNext；依赖（`@microsoft/copilot-sdk@2.0.3-preview.5` 精确锁定）统一在仓库根目录的 `package.json` 中 |
 
 ## 运行
 
 ```bash
-npm install            # 只有这一步需要访问 npm registry（主包 + 一个平台包）
+(cd ../.. && npm install)   # 在仓库根目录安装一次（所有示例共用）；只有这一步需要访问 npm registry
 
 # 终端 1：启动 mock（默认 http://127.0.0.1:18080/v1）
 npm run mock

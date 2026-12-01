@@ -237,7 +237,7 @@ Probe 4 中，`onPreToolUse` 对 `bash` 返回 deny 时，序列为 `tool.execut
 
 ```text
 examples/agent-prototype/
-├── package.json                 # type: module；@microsoft/copilot-sdk 2.0.3-preview.5、zod；playwright 为 optionalDependencies
+├── package.json                 # type: module + scripts；依赖（@microsoft/copilot-sdk 2.0.3-preview.5、zod、playwright 等）统一在仓库根目录 package.json
 ├── tsconfig.json                # NodeNext + verbatimModuleSyntax + strict；include src/ 与 test/
 ├── .env.example                 # 只列变量名（GitHub token / BYOK / 搜索 / MCP 密钥 / SDK 开关）
 ├── .gitignore                   # .env、agent.config.json、.agent/
@@ -524,7 +524,7 @@ onPreToolUse: (input): PreToolUseHookOutput | undefined => {
 
 **`browser_*`**（[browser.ts L34-L129](examples/agent-prototype/src/tools/browser.ts#L34-L129)）：
 
-- `import("playwright")` 懒加载、失败只记一次并返回“未安装，请执行 `npx playwright install chromium`”的失败结果；`playwright` 放在 `optionalDependencies`，类型用 `import type`，运行时缺失不影响其他功能。
+- `import("playwright")` 懒加载、失败只记一次并返回“未安装，请执行 `npx playwright install chromium`”的失败结果；`playwright` 由仓库根目录统一安装，类型用 `import type`，包或浏览器缺失时都走这条降级路径，不影响其他功能。
 - 以 `invocation.sessionId` 为键，每个 Copilot 会话一个 `BrowserContext`（`acceptDownloads: false`）；会话切换与退出时关闭。
 - `context.route("**/*")` 中对 `request.isNavigationRequest()` 再做一次 `UrlPolicy.check()`，因此重定向、点击链接、新标签页都受策略约束；被拒绝的导航 `route.abort("blockedbyclient")`。
 - `browser_screenshot` 把 PNG 存到 `.agent/screenshots/<sessionId>/`，并以 `binaryResultsForLlm: [{ type: "image", mimeType: "image/png", data }]` 返回（>4 MB 时只返回路径）。图片能否到达模型取决于视觉能力声明（见 14.5.2）。
@@ -591,8 +591,8 @@ const shutdown = (reason: string): Promise<void> => {
 ### 14.6.2 安装与自检
 
 ```bash
+npm install                          # 在仓库根目录执行一次：所有示例共用根 package.json 中的一份依赖（主包 + 当前平台的 runtime 包 + playwright 等）
 cd examples/agent-prototype
-npm install                          # 主包 + 当前平台的 runtime 包；playwright 是 optionalDependencies
 npm run typecheck                    # tsc --noEmit（NodeNext + verbatimModuleSyntax + strict）
 npm test                             # node:test，8 组纯逻辑用例：不启动 runtime、不联网
 npm run browsers                     # 可选：npx playwright install chromium
@@ -654,7 +654,7 @@ npm start -- --byok --new
 
 ```bash
 # 终端 1
-cd examples/offline-mock-llm && npm install && npm run mock
+cd examples/offline-mock-llm && npm run mock    # 依赖已在仓库根目录 npm install 过
 
 # 终端 2（建议在 agent.config.json 中设 runtime.baseDirectory: ".agent/copilot-home"，不污染 ~/.copilot）
 cd examples/agent-prototype

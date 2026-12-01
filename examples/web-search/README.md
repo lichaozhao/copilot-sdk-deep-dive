@@ -34,7 +34,7 @@ Keys are read from environment variables only. Do not commit them.
 ## Run
 
 ```bash
-npm install
+(cd ../.. && npm install)                               # shared deps for all examples live in the repo-root package.json; install once
 export SEARCH_PROVIDER=tavily TAVILY_API_KEY=...        # or brave / searxng
 export FETCH_ALLOWED_HOSTS="nodejs.org,*.nodejs.org,github.com"
 npm start -- "What changed in the latest Node.js LTS? Cite sources."

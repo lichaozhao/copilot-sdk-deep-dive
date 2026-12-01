@@ -26,12 +26,12 @@
 
 - 全部文件都用 `tsc --strict --noEmit` 做过类型检查，类型基准是固定 Commit 的 `nodejs/src`（把 `@microsoft/copilot-sdk` 路径映射到 `nodejs/src/index.ts`），检查结果为 0 个错误。
 - 仓库镜像缺少生成的 `nodejs/src/generated/rpc.ts`，类型检查时用的是已发布包的 `dist/generated/rpc.js`，所以 `client.rpc.*` / `session.rpc.*` 只验证了方法名存在，参数类型为 `any`。
-- 本目录的 `package.json` / `tsconfig.json` 是对外的标准工程配置（NodeNext），没有在离线环境里安装依赖后再编译一遍。
+- 本目录的 `tsconfig.json` 是对外的标准工程配置（NodeNext）；依赖统一放在仓库根目录的 `package.json`（npm workspaces），本目录的 `package.json` 只保留 `scripts`。
 
 ## 运行
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 npm run typecheck
 npx tsx 01-client-init.ts
 ```

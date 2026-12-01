@@ -13,7 +13,7 @@
 ## 运行
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 npm run browsers        # 下载 Playwright Chromium（仅浏览器工具需要）
 npm run build
 npm start

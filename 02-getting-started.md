@@ -171,14 +171,14 @@ flowchart TD
 
 ```text
 hello-world/
-├── package.json        # type: module；锁定 @microsoft/copilot-sdk@2.0.3-preview.5
+├── package.json        # type: module + scripts；依赖在仓库根目录 package.json（锁定 @microsoft/copilot-sdk@2.0.3-preview.5）
 ├── tsconfig.json       # NodeNext + ES2022 + ESNext.Disposable
 └── src/
     ├── index.ts        # 已登录用户 / 环境变量 token
     └── byok.ts         # BYOK：OpenAI 兼容端点，无需 GitHub 身份
 ```
 
-完整文件位于 [examples/hello-world](examples/hello-world/)。
+完整文件位于 [examples/hello-world](examples/hello-world/)。下面的 `package.json` 是**独立工程**的写法；在本仓库中，所有示例共用根目录 [package.json](package.json) 中的一份依赖（npm workspaces，在仓库根目录 `npm install` 一次即可），因此 `examples/hello-world/package.json` 只保留 `scripts` 等字段，不含 `dependencies`/`devDependencies`。
 
 **package.json**
 
@@ -330,11 +330,15 @@ process.exit(exitCode);
 ### 2.2.3 安装与运行
 
 ```bash
-# 1) 取得工程（或手动创建上面的三个文件）
-cp -r examples/hello-world ./copilot-hello && cd copilot-hello
-
-# 2) 安装依赖（会额外安装一个与本机匹配的 @microsoft/copilot-sdk-<platform> 平台包）
+# 1+2a) 直接在本仓库中运行：在仓库根目录安装一次依赖，所有示例共用
+#       （会额外安装一个与本机匹配的 @microsoft/copilot-sdk-<platform> 平台包）
 npm install
+cd examples/hello-world
+
+# 1+2b) 或者作为独立工程：复制目录（或手动创建上面的三个文件），再补上 2.2.1 中的依赖
+cp -r examples/hello-world ./copilot-hello && cd copilot-hello
+npm install --save-exact @microsoft/copilot-sdk@2.0.3-preview.5
+npm install -D typescript@^5.8.3 tsx@^4.19.0 @types/node@^22.0.0
 
 # 3) 准备认证（任选其一）
 copilot login                      # 需要已安装 Copilot CLI；或使用 gh auth login

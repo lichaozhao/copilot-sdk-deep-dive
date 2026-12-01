@@ -14,8 +14,8 @@
 ## 1. 列出 Runtime 内置工具（推荐先跑这个）
 
 ```bash
-# v2 SDK 安装后，Runtime 包装器位于平台包中：
-node tools-list.mjs node_modules/@microsoft/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime gpt-5 gpt-5-codex
+# v2 SDK 安装后（仓库根目录 `npm install`），Runtime 包装器位于根目录 node_modules 的平台包中：
+node tools-list.mjs ../../node_modules/@microsoft/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime gpt-5 gpt-5-codex
 
 # 或者使用 Copilot CLI 解包后的 Runtime（Linux 上运行一次 `copilot --version` 后观察到的位置）：
 node tools-list.mjs ~/.cache/copilot/pkg/linux-x64/<version>/prebuilds/linux-x64/copilot-runtime

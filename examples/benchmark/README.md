@@ -31,13 +31,13 @@
 ## 前提
 
 - Node.js `^20.19.0 || >=22.12.0`（与 `@microsoft/copilot-sdk` 的 `engines` 一致）。
-- `npm install` 会安装 `@microsoft/copilot-sdk@2.0.3-preview.5` 以及对应平台的 runtime 可选依赖包（每个平台包 >150 MB，内含 `copilot-runtime` 与 `runtime.node`）。
+- 在仓库根目录执行一次 `npm install`（所有示例共用一份依赖）：会安装 `@microsoft/copilot-sdk@2.0.3-preview.5` 以及对应平台的 runtime 可选依赖包（每个平台包 >150 MB，内含 `copilot-runtime` 与 `runtime.node`）。
 - 默认 provider 是本地 mock，**不需要任何 GitHub 账号或模型 API key，也不产生费用**。
 
 ## 快速开始
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 # 8 个 session，4 个并发，每个 3 轮，SDK 自己 spawn 一个 stdio runtime 子进程
 npm run bench -- --sessions 8 --concurrency 4 --turns 3
 # 带一次自定义工具往返

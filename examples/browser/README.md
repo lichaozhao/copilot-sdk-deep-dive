@@ -27,6 +27,7 @@ The Copilot runtime has no built-in browser tool in its default tool set (tools.
 ## Prerequisites
 
 - Node.js `^20.19.0 || >=22.12.0`, Copilot authentication (logged-in user or `COPILOT_GITHUB_TOKEN`)
+- Dependencies: run `npm install` once at the repo root (`(cd ../.. && npm install)`); all examples share the root `package.json`
 - Local mode: `npm run setup:browsers` (downloads Chromium)
 - Cloud mode: `BROWSER_WS_ENDPOINT=wss://...` from your provider (token inside the URL or `BROWSER_WS_HEADERS='{"Authorization":"..."}'`), optional `BROWSER_PROTOCOL=playwright` for Playwright-server endpoints
 - MCP mode: `npx` on `PATH`; optional `PLAYWRIGHT_MCP_CDP_ENDPOINT` to drive a remote Chromium

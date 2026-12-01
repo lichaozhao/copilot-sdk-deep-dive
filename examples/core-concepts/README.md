@@ -24,7 +24,7 @@
 ## 运行与限制
 
 ```bash
-npm install
+(cd ../.. && npm install)   # 所有示例共用仓库根目录的一份依赖，装一次即可
 npm run typecheck
 npx tsx c02-session-message-event.ts
 ```

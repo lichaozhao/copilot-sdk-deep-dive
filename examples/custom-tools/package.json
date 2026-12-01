@@ -12,14 +12,5 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "browsers": "playwright install chromium",
     "start": "node dist/run.js"
-  },
-  "dependencies": {
-    "@microsoft/copilot-sdk": "2.0.3-preview.5",
-    "playwright": "^1.58.2",
-    "zod": "^4.4.3"
-  },
-  "devDependencies": {
-    "@types/node": "^24.13.2",
-    "typescript": "^5.8.3"
   }
 }

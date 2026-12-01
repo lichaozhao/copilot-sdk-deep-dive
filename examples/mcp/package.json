@@ -13,12 +13,5 @@
     "stdio": "node dist/stdio-client.js",
     "remote": "node dist/remote-http.js",
     "agent": "node dist/agent-scoped-mcp.js"
-  },
-  "dependencies": {
-    "@microsoft/copilot-sdk": "2.0.3-preview.5"
-  },
-  "devDependencies": {
-    "@types/node": "^24.13.2",
-    "typescript": "^5.8.3"
   }
 }
